@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projeto Integrador - Igualdade de Gênero</title>
+
+    <style>
+        /* ======================== VARIÁVEIS DE COR ======================== */
+        :root {
+            --cor1: #e65100;   /* Laranja escuro forte */
+            --cor2: #bf360c;   /* Laranja escuro fechado */
+            --cor3: #ffcc80;   /* Laranja claro suave */
+            --cor4: #ffffff;   /* Branco */
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: var(--cor3);
+            color: #333;
+            transition: 0.3s;
+        }
+
+        /* ======================== HEADER ======================== */
+        header {
+            background: var(--cor1);
+            color: var(--cor4);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .logo {
+            width: 110px;
+            margin-bottom: 10px;
+        }
+
+        #darkModeBtn {
+            padding: 8px 15px;
+            border: none;
+            background: var(--cor2);
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        nav {
+            background: var(--cor2);
+            padding: 12px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: white;
+            font-weight: bold;
+            margin: 10px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* ======================== SEÇÕES ======================== */
+        section {
+            background: var(--cor4);
+            margin: 20px;
+            padding: 22px;
+            border-radius: 12px;
+            transition: 0.5s;
+        }
+
+        .titulo-secao {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--cor1);
+            margin-bottom: 25px;
+        }
+
+        /* ======================== CARDS ======================== */
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+        }
+
+        .card-modern {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            border-left: 6px solid var(--cor1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
+
+        .card-modern:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+        }
+
+        /* ======================== LINHA DO TEMPO ======================== */
+        .timeline { position: relative; max-width: 800px; margin: 40px auto; }
+        .timeline::after {
+            content: ''; position: absolute; width: 6px; background-color: var(--cor1);
+            top: 0; bottom: 0; left: 50%; margin-left: -3px;
+        }
+        .timeline-item {
+            padding: 10px 40px; position: relative; width: 50%; box-sizing: border-box;
+        }
+        .timeline-item.left { left: 0; text-align: right; }
+        .timeline-item.right { left: 50%; text-align: left; }
+        .timeline-item::after {
+            content: ''; position: absolute; width: 20px; height: 20px;
+            right: -10px; background-color: var(--cor4); border: 4px solid var(--cor1);
+            top: 15px; border-radius: 50%; z-index: 1;
+        }
+        .timeline-item.right::after { left: -10px; }
+
+        /* ======================== CALCULADORA ======================== */
+        .calc-card {
+            background: #fff3e0; padding: 25px; border-radius: 15px;
+            max-width: 600px; margin: 20px auto; text-align: center; border: 2px dashed var(--cor1);
+        }
+
+        /* ======================== GLOSSÁRIO ======================== */
+        .accordion {
+            background-color: var(--cor1); color: white; cursor: pointer;
+            padding: 15px; width: 100%; border: none; text-align: left;
+            font-size: 18px; font-weight: bold; border-radius: 8px; margin-bottom: 5px;
+        }
+        .panel {
+            padding: 0 18px; display: none; background-color: var(--cor4);
+            border-left: 4px solid var(--cor1); margin-bottom: 10px;
+        }
+
+        /* ======================== BOTÃO SOS ======================== */
+        .btn-sos {
+            position: fixed; bottom: 20px; right: 20px; background: #d32f2f;
+            color: white; padding: 15px 20px; border-radius: 50px;
+            text-decoration: none; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            z-index: 9999;
+        }
+
+        /* ======================== ESTATÍSTICAS ======================== */
+        .stats-container { max-width: 700px; margin: auto; }
+        .stat-bar { margin-bottom: 25px; }
+        .stat-bar span { font-weight: bold; display: block; margin-bottom: 6px; }
+        .bar { background: #ddd; height: 20px; border-radius: 10px; overflow: hidden; }
+        .fill { background: var(--cor1); height: 100%; width: 0; transition: 1.4s; }
+
+        /* ======================== QUIZ E FORM ======================== */
+        .quiz-box, #formulario {
+            background: #fff; padding: 30px; border-radius: 10px;
+            max-width: 700px; margin: 40px auto; box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        textarea { width: 100%; border-radius: 8px; border: 1px solid #ffcc80; padding: 10px; }
+        .correta { color: green; font-weight: bold; }
+        .errada { color: red; font-weight: bold; }
+
+        /* ======================== DARK MODE ======================== */
+        body.dark { background: #1b1b1b; color: #eee; }
+        body.dark header, body.dark section, body.dark .quiz-box, body.dark #formulario { background: #2c2c2c; color: #eee; }
+        body.dark .card-modern, body.dark .panel { background: #3b3b3b; color: #fff; }
+        body.dark .accordion { background: #444; }
+        body.dark input, body.dark select, body.dark textarea { background: #555; color: #fff; }
+    </style>
+</head>
+<body>
+
+<a href="tel:180" class="btn-sos">🆘 AJUDA: LIGUE 180</a>
+
+<header>
+    <svg class="logo" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="45" fill="#ffffff" stroke="#f57c00" stroke-width="6" />
+        <path d="M50 22 A14 14 0 1 1 36 36 A14 14 0 1 1 50 22 M50 50 V75 M50 75 L40 65 M50 75 L60 65" stroke="#f57c00" stroke-width="5" fill="none" stroke-linecap="round" />
+    </svg>
+    <h1>EQUILIBRIUM</h1>
+    <p>Construindo uma sociedade mais justa e igualitária</p>
+    <button id="darkModeBtn">Alternar Tema</button>
+</header>
+
+<nav>
+    <a href="#introducao">Início</a>
+    <a href="#historia">História</a>
+    <a href="#desafios">Desafios</a>
+    <a href="#inspiracao">Inspiração</a>
+    <a href="#calculadora">Simulador</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#formulario">Opinião</a>
+</nav>
+
+<section id="introducao">
+    <h2 class="titulo-secao">Introdução</h2>
+    <p>Este projeto apresenta os principais desafios e ações necessárias para promover respeito, equidade e inclusão, essenciais para uma sociedade justa e sustentável.</p>
+</section>
+
+<section id="historia">
+    <h2 class="titulo-secao">Conquistas Históricas</h2>
+    <div class="timeline">
+        <div class="timeline-item left"><h3>1932</h3><p>Direito ao voto feminino no Brasil.</p></div>
+        <div class="timeline-item right"><h3>1963</h3><p>Primeira mulher no espaço (Valentina Tereshkova).</p></div>
+        <div class="timeline-item left"><h3>2006</h3><p>Criação da Lei Maria da Penha.</p></div>
+        <div class="timeline-item right"><h3>2015</h3><p>Sancionada a Lei do Feminicídio.</p></div>
+    </div>
+</section>
+
+<section id="desafios">
+    <h2 class="titulo-secao">Principais Desafios</h2>
+    <div class="grid-cards">
+        <div class="card-modern"><h3>💼 Mercado de Trabalho</h3><p>Diferenças salariais e sub-representação feminina.</p></div>
+        <div class="card-modern"><h3>📚 Educação</h3><p>Acesso desigual em diversas regiões do mundo.</p></div>
+        <div class="card-modern"><h3>⚠️ Violência</h3><p>Assédio e feminicídio continuam sendo emergências globais.</p></div>
+        <div class="card-modern"><h3>🏛️ Política</h3><p>Mulheres ocupam poucos cargos de liderança pública.</p></div>
+    </div>
+</section>
+
+<section id="inspiracao">
+    <h2 class="titulo-secao">Inspiração</h2>
+    <div class="grid-cards">
+        <div class="card-modern" style="text-align:center">
+            <h3>Marie Curie</h3>
+            <p>Pioneira na ciência e primeira mulher a ganhar o Prêmio Nobel.</p>
+        </div>
+        <div class="card-modern" style="text-align:center">
+            <h3>Malala Yousafzai</h3>
+            <p>Ativista pelo direito à educação e a mais jovem Nobel da Paz.</p>
+        </div>
+        <div class="card-modern" style="text-align:center">
+            <h3>Ada Lovelace</h3>
+            <p>Escritora e matemática, considerada a primeira programadora da história.</p>
+        </div>
+    </div>
+</section>
+
+<section id="calculadora">
+    <h2 class="titulo-secao">Simulador de Jornada</h2>
+    <div class="calc-card">
+        <p>Compare o tempo gasto em tarefas diárias:</p>
+        <div style="margin-bottom: 10px;">
+            <label>Horas Trabalho Formal:</label><br>
+            <input type="number" id="hTrabalho" value="8" style="width: 80px;">
+        </div>
+        <div style="margin-bottom: 10px;">
+            <label>Horas Tarefas Domésticas:</label><br>
+            <input type="number" id="hCasa" value="0" style="width: 80px;">
+        </div>
+        <button class="btn-enviar" onclick="calcularJornada()">Ver Resultado</button>
+        <p id="resultadoCalc" style="margin-top: 15px; font-weight: bold; color: var(--cor1);"></p>
+    </div>
+</section>
+
+<section id="estatisticas">
+    <h2 class="titulo-secao">Dados e Estatísticas</h2>
+    <div class="stats-container">
+        <div class="stat-bar">
+            <span>Mulheres ganham em média 20% a menos</span>
+            <div class="bar"><div class="fill" style="width:80%;"></div></div>
+        </div>
+        <div class="stat-bar">
+            <span>Apenas 17% dos cargos de liderança são femininos</span>
+            <div class="bar"><div class="fill" style="width:17%;"></div></div>
+        </div>
+        <div class="stat-bar">
+            <span>35% das mulheres já sofreram violência de gênero</span>
+            <div class="bar"><div class="fill" style="width:35%;"></div></div>
+        </div>
+    </div>
+</section>
+
+<div class="quiz-box" id="quiz">
+    <h2>Quiz – Igualdade de Gênero</h2>
+    <form id="quizForm">
+        <p>1. O que é igualdade de gênero?</p>
+        <input type="radio" name="q1" value="a"> a) Privilégios a um gênero<br>
+        <input type="radio" name="q1" value="b"> b) Direitos e oportunidades iguais<br>
+        
+        <p>2. Exemplo de desigualdade:</p>
+        <input type="radio" name="q2" value="c"> c) Diferença salarial injustificada<br>
+        <input type="radio" name="q2" value="d"> d) Mulheres na liderança<br>
+
+        <p>3. Autonomia das mulheres é:</p>
+        <input type="radio" name="q3" value="a"> a) Dependência<br>
+        <input type="radio" name="q3" value="b"> b) Empoderamento<br>
+
+        <p>4. Reduz o machismo:</p>
+        <input type="radio" name="q4" value="c"> c) Dividir responsabilidades<br>
+        <input type="radio" name="q4" value="d"> d) Culpar a vítima<br>
+
+        <p>5. Violência de gênero é:</p>
+        <input type="radio" name="q5" value="a"> a) Aleatória<br>
+        <input type="radio" name="q5" value="b"> b) Motivada pelo gênero<br>
+
+        <p>6. Documento de defesa das mulheres:</p>
+        <input type="radio" name="q6" value="c"> c) CEDAW<br>
+        <input type="radio" name="q6" value="d"> d) Acordo de Paris<br>
+
+        <p>7. Desigualdade é vista em:</p>
+        <input type="radio" name="q7" value="d"> d) Todas as alternativas (Salário, Violência, Política)<br>
+
+        <p>8. Empoderamento feminino é:</p>
+        <input type="radio" name="q8" value="b"> b) Poder e autonomia de decisão<br>
+
+        <p>9. Atitude positiva:</p>
+        <input type="radio" name="q9" value="b"> b) Dividir tarefas domésticas<br>
+
+        <p>10. Combate estereótipos:</p>
+        <input type="radio" name="q10" value="c"> c) Oferecer oportunidades iguais<br><br>
+
+        <button type="button" onclick="corrigirQuiz()">Enviar respostas</button>
+    </form>
+    <div id="resultado"></div>
+</div>
+
+<section id="glossario">
+    <h2 class="titulo-secao">Glossário de Termos</h2>
+    <button class="accordion">Mansplaining</button>
+    <div class="panel"><p>Quando um homem explica algo óbvio para uma mulher de forma didática, como se ela não soubesse.</p></div>
+
+    <button class="accordion">Sororidade</button>
+    <div class="panel"><p>União e solidariedade entre mulheres, baseada na empatia e busca por objetivos comuns.</p></div>
+
+    <button class="accordion">Teto de Vidro</button>
+    <div class="panel"><p>Barreira invisível que impede mulheres de alcançarem cargos de alta hierarquia nas empresas.</p></div>
+</section>
+
+<section id="formulario">
+    <h2>Formulário de Opinião</h2>
+    <form onsubmit="eventoFormulario(event)" class="form-card">
+        <label>Nome:</label>
+        <input type="text" id="nome" required>
+        <label>Idade:</label>
+        <input type="number" id="idade" required>
+        <label>Identidade de Gênero:</label>
+        <select id="genero" required>
+            <option>Feminino</option>
+            <option>Masculino</option>
+            <option>Não-binário</option>
+        </select>
+        <label>Sua Opinião:</label>
+        <textarea id="opiniao" rows="4"></textarea>
+        <button type="submit" class="btn-enviar">Enviar</button>
+    </form>
+    <p id="mensagemForm"></p>
+</section>
+
+<footer style="text-align: center; padding: 20px; background: var(--cor2); color: white;">
+    <p>Projeto Integrador – Equilibrium 2026</p>
+</footer>
+
+<script>
+function calcularJornada() {
+    const hT = parseFloat(document.getElementById('hTrabalho').value) || 0;
+    const hC = parseFloat(document.getElementById('hCasa').value) || 0;
+    const total = hT + hC;
+    document.getElementById('resultadoCalc').innerText = `Sua jornada diária total é de ${total} horas. Note que mulheres costumam realizar jornada dupla.`;
+}
+
+function corrigirQuiz() {
+    const respostasCorretas = { q1:"b", q2:"c", q3:"b", q4:"c", q5:"b", q6:"c", q7:"d", q8:"b", q9:"b", q10:"c" };
+    let pontos = 0;
+    for (let i = 1; i <= 10; i++) {
+        const sel = document.querySelector(`input[name="q${i}"]:checked`);
+        if (sel && sel.value === respostasCorretas[`q${i}`]) pontos++;
+    }
+    document.getElementById("resultado").innerHTML = `<h3>Você acertou ${pontos} de 10 perguntas!</h3>`;
+}
+
+function eventoFormulario(event) {
+    event.preventDefault();
+    const nome = document.getElementById("nome").value;
+    document.getElementById("mensagemForm").innerHTML = `Obrigado, <strong>${nome}</strong>, sua opinião foi enviada!`;
+    event.target.reset();
+}
+
+document.getElementById("darkModeBtn").onclick = () => document.body.classList.toggle("dark");
+
+// Accordion Logic
+document.querySelectorAll(".accordion").forEach(acc => {
+    acc.onclick = function() {
+        const panel = this.nextElementSibling;
+        panel.style.display = panel.style.display === "block" ? "none" : "block";
+    };
+});
+
+// Animation bars
+setTimeout(() => {
+    document.querySelectorAll(".fill").forEach(bar => {
+        bar.style.width = bar.getAttribute("style").split(":")[1];
+    });
+}, 600);
+</script>
+
+</body>
+</html>
